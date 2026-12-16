@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eren Acar portfolio</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a software engineering student and AI developer. Visitors read an about section, work experience, projects with repository links, education, certifications, skills and contact details. A contact button opens a pop-up with email, LinkedIn and GitHub, projects can be filtered by area or by clicking a skill. It looks like a clean scientific plate: white page, dark ink, red and blue accents, a large diagram of voice to text to ranked results. Also called a personal website, developer portfolio or online resume.">
+<meta name="claude:search" content="A one-page personal portfolio website for a software engineering student and AI developer. Visitors read an about section, work experience, projects with repository links, education, certifications, skills and contact details, with a portrait photo, project screenshots, a live demo link, technology icons and a dark theme switch. A contact button opens a pop-up with email, LinkedIn and GitHub, projects can be filtered by area or by clicking a skill. It looks like a clean scientific plate: white page, dark ink, red and blue accents, a large diagram of voice to text to ranked results. Also called a personal website, developer portfolio or online resume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -138,6 +138,36 @@ dialog[open]{animation:pop .2s ease-out}
 .dfoot{padding:14px 22px 20px;color:var(--mute);font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:15px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.idn{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
+.me-photo{width:clamp(104px,13vw,168px);height:auto;aspect-ratio:5/6;object-fit:cover;border-radius:18px;flex:none;box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 18%,transparent);outline:4px solid var(--bg);outline-offset:-1px}
+.tgl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.tgl:hover{border-color:var(--ink)}
+.tgl svg{width:20px;height:20px;fill:currentColor}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.wave{transform-box:fill-box;transform-origin:center;animation:breathe 2.4s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scaleY(.55)}}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.card.feat .txt{display:flex;flex-direction:column;gap:10px;height:100%}
+.media{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.media button{flex:0 0 100%;scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--panel);cursor:zoom-in;overflow:hidden}
+.media.two button{flex-basis:calc(78% - 5px)}
+.media img{display:block;width:100%;height:auto}
+.mcap{font-size:13px;color:var(--mute);margin:6px 0 0}
+.links2{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.demo{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.demo:hover{filter:brightness(1.08)}
+.demo i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,#fff 35%,transparent)}
+.dnote{font-size:13px;color:var(--mute);margin:0}
+.ic{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+:root[data-theme=dark] .ic-express,:root[data-theme=dark] .ic-prisma{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ic-express,:root:not([data-theme=light]) .ic-prisma{filter:invert(1)}}
+#lb{width:min(1200px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:12px;position:fixed}
+#lb img{display:block;max-width:100%;max-height:calc(100vh - 110px);margin:0 auto;border-radius:6px}
+#lb p{margin:8px 4px 0;color:var(--mute);font-size:14px}
+.lbx{position:absolute;top:10px;right:10px}
+@media(max-width:860px){.card.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.idn{flex-direction:column;align-items:flex-start}nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:8px}nav .me{grid-area:1/1}.tgl{grid-area:1/2;width:40px;height:40px}nav .links{grid-area:2/1/3/3;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav .links a{flex:none}}
 footer{background:var(--ink);color:var(--bg)}
 footer h2{color:var(--bg);font-size:clamp(32px,4vw,44px);margin-bottom:12px}
 footer p{max-width:56ch;margin:0 0 20px;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
@@ -147,7 +177,7 @@ footer .addr{font-size:15px;margin-top:16px;color:color-mix(in srgb,var(--bg) 70
 .fine{border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));margin-top:40px;padding-top:16px;font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
 @media(max-width:860px){.top,.two,.edu{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .links{gap:0 14px}nav .links a{font-size:14px}.notes{grid-template-columns:minmax(0,1fr)}.notes a{border-left:0;border-top:1px solid var(--line);padding:12px 16px}.notes a:first-child{border-top:0}.job{grid-template-columns:minmax(0,1fr)}.when{white-space:normal}}
-@media print{@page{size:A4;margin:12mm 0}nav{display:none}html{scroll-behavior:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.job,.card,.cert,.sk{break-inside:avoid}h2{break-after:avoid}.fig{height:300px;min-height:300px}footer .btns,.hero .btns,.fig,#pf,#totop,dialog,.skhint{display:none}.plate{margin-top:20px}.pc{display:block;margin:12px 0 0;font-weight:600;font-size:15px}.job{break-inside:auto}}
+@media print{@page{size:A4;margin:12mm 0}nav{display:none}html{scroll-behavior:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.job,.card,.cert,.sk{break-inside:avoid}h2{break-after:avoid}.fig{height:300px;min-height:300px}footer .btns,.hero .btns,.fig,#pf,#totop,dialog,.skhint,.tgl,.media,.mcap{display:none}.card.feat{grid-template-columns:minmax(0,1fr)}.plate{margin-top:20px}.pc{display:block;margin:12px 0 0;font-weight:600;font-size:15px}.job{break-inside:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -158,17 +188,21 @@ footer .addr{font-size:15px;margin-top:16px;color:color-mix(in srgb,var(--bg) 70
     <div class="links">
       <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certificates">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
+    <button class="tgl" id="tgl" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="tglp" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>Eren Acar</h1>
-        <p class="role">Software Engineering student and AI developer</p>
+      <div class="idn rise">
+        <img class="me-photo" src="img/eren.jpg" width="500" height="600" alt="Portrait of Eren Acar">
+        <div>
+          <h1>Eren Acar</h1>
+          <p class="role">Software Engineering student and AI developer</p>
+        </div>
       </div>
-      <div>
+      <div class="rise" style="animation-delay:.12s">
         <p class="lead">3rd-year Software Engineering student at Istinye University, currently an R&amp;D Project Intern at Piei-LAB (i-Lab). I build with Python, FastAPI and LLMs, from voice assistants to explainable job matching.</p>
         <p class="pc">eren.acr4104@gmail.com · github.com/ErenACR17 · linkedin.com/in/erenacr</p>
         <div class="btns">
@@ -180,7 +214,7 @@ footer .addr{font-size:15px;margin-top:16px;color:color-mix(in srgb,var(--bg) 70
       </div>
     </div>
   </div>
-  <div class="plate">
+  <div class="plate rise" style="animation-delay:.24s">
     <div class="fig" id="fig" role="img" aria-label="Diagram: a voice waveform becomes text, which becomes a ranked list of results"><svg id="s"></svg></div>
     <div class="notes wrap">
       <a href="#experience" data-i="0"><b>Voice</b><span>Pronunciation rules and STT/TTS setups for AI voice agents at Vinter AI</span></a>
@@ -307,6 +341,7 @@ footer .addr{font-size:15px;margin-top:16px;color:color-mix(in srgb,var(--bg) 70
   <div class="crow" id="cvrow" hidden><small>CV</small><span>One-page PDF</span><div class="act"><a class="mini" href="Eren_ACAR_CV.pdf">Download</a></div></div>
   <p class="dfoot">Open to internships and projects in AI, LLM applications and backend development.</p>
 </dialog>
+<dialog id="lb" aria-label="Screenshot"><button class="x lbx" type="button" data-close aria-label="Close">×</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -314,13 +349,15 @@ footer .addr{font-size:15px;margin-top:16px;color:color-mix(in srgb,var(--bg) 70
 {
 const gh='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>';
 const projects=[
- {t:'SkillBridge',s:'Explainable AI-powered CV–job matching',p:'Streamlit frontend · 7-person team',b:['Built the Streamlit frontend of an LLM system that ranks job postings for a CV using BM25, FAISS embeddings, a cross-encoder reranker and Gemini explanations.','CV upload and preview, method selector, matched and missing skill cards, skill-gap summary and an evaluation tab comparing six ranking methods.'],tags:['Python','Streamlit','FAISS','BM25','Gemini','LLM'],url:'https://github.com/Nurasln/skillbridge',c:['ai','web']},
- {t:'Stock Tracker',s:'Inventory and order tracking for small businesses',p:'Project Manager · 6-person team',b:['Inventory and purchase-order web app with low-stock alerts and QR/barcode entry, deployed on Render.','Planned with WBS, PERT and Gantt, estimated effort with FPA and COCOMO, and managed the repository and all pull request reviews.'],tags:['React','Node.js','Express','Prisma','PostgreSQL','JWT'],url:'https://github.com/ErenACR17/swe307-stock-tracker',c:['web','lead']},
+ {t:'SkillBridge',s:'Explainable AI-powered CV–job matching',p:'Streamlit frontend · 7-person team',b:['Built the Streamlit frontend of an LLM system that ranks job postings for a CV using BM25, FAISS embeddings, a cross-encoder reranker and Gemini explanations.','CV upload and preview, method selector, matched and missing skill cards, skill-gap summary and an evaluation tab comparing six ranking methods.'],tags:['Python','Streamlit','FAISS','BM25','Gemini','LLM'],url:'https://github.com/Nurasln/skillbridge',c:['ai','web'],img:[['img/skillbridge-architecture.webp','SkillBridge system architecture: Streamlit interface, hybrid retrieval, reranker and Gemini explanations (team diagram)']]},
+ {t:'Stock Tracker',s:'Inventory and order tracking for small businesses',p:'Project Manager · 6-person team',b:['Inventory and purchase-order web app with low-stock alerts and QR/barcode entry, deployed on Render.','Planned with WBS, PERT and Gantt, estimated effort with FPA and COCOMO, and managed the repository and all pull request reviews.'],tags:['React','Node.js','Express','Prisma','PostgreSQL','JWT'],url:'https://github.com/ErenACR17/swe307-stock-tracker',c:['web','lead'],demo:'https://codehub-stock-tracker.onrender.com',img:[['img/stock-dashboard.webp','Manager dashboard with low-stock alerts and recent movements'],['img/stock-alerts.webp','Alerts and reorder suggestions grouped by supplier'],['img/stock-phone.webp','Phone view of the dashboard']]},
  {t:'Kariyer.net Web Scraping and Talent Analysis',s:'Job posting data pipeline',p:'Developer',b:['Web scraping infrastructure with Selenium and Python that extracts and analyzes data from job postings.','SQLite database to store, manage and structure the extracted data.'],tags:['Python','Selenium','SQLite'],c:['data']},
  {t:'Pronunciation R&D for AI Voice Assistants',s:'Fixing how voice agents say things',p:'Developer',b:['Resolved pronunciation inaccuracies in AI voice agents with custom pronunciation rules and Regex replacement filters for TTS/STT pipelines.'],tags:['ElevenLabs','Cartesia','Regex','TTS/STT'],c:['ai']},
  {t:'Study Organizer Application',s:'Plan and track study schedules',p:'Team lead · 5-person team',b:['Led the team building a Python application that helps students plan and track their study schedules.','Managed the workflow, task delegation, version control and code merging.'],tags:['Python','Git'],c:['lead']}
 ];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico={Python:'python',  'C++':'cplusplus',JavaScript:'javascript',HTML:'html5',CSS:'css3',Pandas:'pandas',NumPy:'numpy',Selenium:'selenium',Streamlit:'streamlit','Jupyter Notebook':'jupyter',FastAPI:'fastapi','Node.js':'nodejs',Express:'express',React:'react',GraphQL:'graphql',PostgreSQL:'postgresql',Prisma:'prisma',MongoDB:'mongodb',SQLite:'sqlite',Docker:'docker','Git/GitHub':'git',Git:'git'};
+const ic=x=>ico[x]?`<img class="ic ic-${ico[x]}" src="img/icons/${ico[x]}.svg" alt="" width="16" height="16">`:'';
 const cats=[['all','All'],['ai','AI and LLM'],['web','Web and backend'],['data','Data'],['lead','Team lead']];
 const alias={'Git/GitHub':'Git','STT/TTS':'TTS/STT','Node.js':'Node.js'};
 const pf=document.getElementById('pf'),pl=document.getElementById('plist'),fn=document.getElementById('fnote');
@@ -330,7 +367,14 @@ const renderP=()=>{
   pf.innerHTML=cats.map(([k,l])=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${filt.k==='cat'&&filt.v===k}">${esc(l)}</button>`).join('');
   fn.hidden=filt.k!=='tag';
   if(filt.k==='tag')fn.innerHTML=`Showing ${list.length} project${list.length===1?'':'s'} using <b>${esc(filt.v)}</b>. <button type="button" data-cat="all">Show all</button>`;
-  pl.innerHTML=list.map(p=>`<article class="card${filt.k==='tag'?' hit':''}"><h3>${esc(p.t)}</h3><p class="sub">${esc(p.s)}</p><div class="part">${esc(p.p)}</div><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span${x===filt.v?' class="m"':''}>${esc(x)}</span>`).join('')}</div>${p.url?`<a class="repo" href="${esc(p.url)}">${gh}View repository</a>`:''}</article>`).join('');
+  pl.innerHTML=list.map(p=>{
+    const tags=`<div class="tags">${p.tags.map(x=>`<span${x===filt.v?' class="m"':''}>${ic(x)}${esc(x)}</span>`).join('')}</div>`;
+    const links=`<div class="links2">${p.demo?`<a class="demo" href="${esc(p.demo)}"><i></i>Live demo</a>`:''}${p.url?`<a class="repo" href="${esc(p.url)}">${gh}View repository</a>`:''}</div>${p.demo?'<p class="dnote">Free hosting: the first load can take about a minute. Demo accounts are listed in the repository README.</p>':''}`;
+    const txt=`<h3>${esc(p.t)}</h3><p class="sub">${esc(p.s)}</p><div class="part">${esc(p.p)}</div><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${tags}${links}`;
+    if(!p.img)return `<article class="card${filt.k==='tag'?' hit':''}">${txt}</article>`;
+    const med=`<div><div class="media${p.img.length>1?' two':''}">${p.img.map(([src,cap])=>`<button type="button" data-lb="${esc(src)}" data-cap="${esc(cap)}" aria-label="Enlarge: ${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"></button>`).join('')}</div><p class="mcap">${p.img.length>1?'Swipe for more · click to enlarge':'Click to enlarge'}</p></div>`;
+    return `<article class="card feat${filt.k==='tag'?' hit':''}"><div class="txt">${txt}</div>${med}</article>`;
+  }).join('');
 };
 renderP();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){filt={k:'cat',v:b.dataset.cat};renderP()}});
@@ -343,7 +387,7 @@ const skills=[
  ['Soft skills',['Leadership','Project management','Problem solving','Cross-functional collaboration']]
 ];
 const used=new Set(projects.flatMap(p=>p.tags));
-document.getElementById('slist').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><p>${l.map(x=>{const t=alias[x]||x;return used.has(t)?`<button type="button" data-tag="${esc(t)}">${esc(x)}</button>`:`<span>${esc(x)}</span>`}).join('')}</p></div>`).join('');
+document.getElementById('slist').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><p>${l.map(x=>{const t=alias[x]||x;return used.has(t)?`<button type="button" data-tag="${esc(t)}">${ic(x)}${esc(x)}</button>`:`<span>${ic(x)}${esc(x)}</span>`}).join('')}</p></div>`).join('');
 document.getElementById('slist').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;filt={k:'tag',v:b.dataset.tag};renderP();document.getElementById('projects').scrollIntoView()});
 
 const certs=[
@@ -362,6 +406,17 @@ let tt;const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeou
 document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else location.href='mailto:eren.acr4104@gmail.com'}));
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
 dlg.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';say('Email copied');setTimeout(()=>b.textContent='Copy',1600)}catch(_){say('Copy not available, select the address instead')}});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg'),lbc=document.getElementById('lbcap');
+pl.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b||!lb.showModal)return;lbi.src=b.dataset.lb;lbi.alt=b.dataset.cap;lbc.textContent=b.dataset.cap;lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('[data-close]'))lb.close()});
+const root=document.documentElement,tgl=document.getElementById('tgl'),tp=document.getElementById('tglp');
+const moon='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',sun='M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1 3h-2zm0 20-1-3h2zM2 12l3-1v2zm20 0-3 1v-2zM4.9 4.9l2.8 1.4-1.4 1.4zm14.2 14.2-2.8-1.4 1.4-1.4zM4.9 19.1l1.4-2.8 1.4 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4z';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncT=()=>{const d=isDark();tp.setAttribute('d',d?sun:moon);tgl.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(_){}
+syncT();
+tgl.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(_){}syncT()});
+new MutationObserver(syncT).observe(root,{attributes:true,attributeFilter:['data-theme']});
 const links=[...document.querySelectorAll('nav .links a')];
 const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)spy.observe(t)});
@@ -383,7 +438,7 @@ const draw=()=>{
   // station 1: waveform
   const n=narrow?18:Math.round((c[0].x1-c[0].x0)/9);
   const step=(c[0].x1-c[0].x0)/n;
-  for(let i=0;i<n;i++){const env=Math.sin(Math.PI*(i+.5)/n);const h=Math.max(4,(bot-top)*.9*env*(.35+.65*rnd()));const x=c[0].x0+i*step+step/2;o+=`<line x1="${x}" y1="${mid-h/2}" x2="${x}" y2="${mid+h/2}" stroke="var(--blue)" stroke-width="${Math.max(2,step*.45)}" stroke-linecap="round"/>`}
+  for(let i=0;i<n;i++){const env=Math.sin(Math.PI*(i+.5)/n);const h=Math.max(4,(bot-top)*.9*env*(.35+.65*rnd()));const x=c[0].x0+i*step+step/2;o+=`<line x1="${x}" y1="${mid-h/2}" x2="${x}" y2="${mid+h/2}" stroke="var(--blue)" stroke-width="${Math.max(2,step*.45)}" stroke-linecap="round"${still?'':` class="wave" style="animation-delay:${(i%7)*-.35}s"`}/>`}
   o+='</g><g class="st s1">';
   // station 2: text lines
   const lines=6,lh=(bot-top)/lines;
